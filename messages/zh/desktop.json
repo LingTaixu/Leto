@@ -3,6 +3,17 @@
     "iconGrid": "应用图标",
     "taskbar": "任务栏",
     "clock": "时钟",
+    "rebuild": {
+      "launch": "重建桌面",
+      "scanning": "正在扫描桌面…",
+      "layers": "图层",
+      "complete": "桌面已重建",
+      "failed": "未能绘制当前桌面。",
+      "speed": "重建速度",
+      "sound": "音效",
+      "replay": "重播",
+      "exit": "返回桌面"
+    },
     "apps": {
       "kline": "K 线图表",
       "notary": "数据存证",

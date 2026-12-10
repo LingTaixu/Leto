@@ -87,7 +87,7 @@ export function Desktop({
   return (
     <DesktopDataProvider value={{ locale, articles }}>
       <WindowManagerProvider envRef={envRef}>
-        <div className="relative h-dvh w-full overflow-hidden bg-bg">
+        <div data-swarm-desktop className="relative h-dvh w-full overflow-hidden bg-bg">
           {/* 壁纸：点阵 + 跑马灯装饰 + 品牌水印 */}
           <div
             aria-hidden="true"
