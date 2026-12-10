@@ -5,68 +5,40 @@ import { useI18n } from "@/lib/i18n";
 import { CssPulse } from "./CssPulse";
 
 const SESSION_KEY = "leto-boot-splash";
-const HOLD_MS = 2000;
-const FADE_MS = 300;
-const MIN_TOTAL = HOLD_MS + FADE_MS;
-
-type Phase = "waiting" | "holding" | "fading" | "done";
+const REBUILD_INTRO = "swarm";
+let seenInDocument = false;
 
 /**
- * 全站首屏 splash 覆盖层（纯 CSS loading，无 three.js）
- * 状态机：waiting → hold(≥2s) → fading(300ms) → done(卸载)
- * sessionStorage 标记同一会话内（含刷新）不重复展示。
+ * Hydration placeholder for the first desktop rebuild. A static loading
+ * indicator also serves visitors who prefer reduced motion.
  */
-export function BootSplash() {
+export function BootSplash({ onRebuild }: { onRebuild: () => void }) {
   const { t } = useI18n();
-  const [phase, setPhase] = useState<Phase>("waiting");
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    let shown = false;
-    try {
-      shown = sessionStorage.getItem(SESSION_KEY) === "1";
-    } catch {
-      /* storage 不可用时仍展示 splash */
-    }
+    const frame = requestAnimationFrame(() => {
+      let seen = seenInDocument;
+      try {
+        seen ||= sessionStorage.getItem(SESSION_KEY) === REBUILD_INTRO;
+        if (!seen) sessionStorage.setItem(SESSION_KEY, REBUILD_INTRO);
+      } catch {
+        // The in-memory flag still covers client-side navigation.
+      }
+      seenInDocument = true;
+      setVisible(false);
+      if (!seen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) onRebuild();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [onRebuild]);
 
-    if (shown) {
-      const id = requestAnimationFrame(() => setPhase("done"));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const start = performance.now();
-    const release = () => {
-      const elapsed = performance.now() - start;
-      const remaining = Math.max(0, MIN_TOTAL - elapsed);
-      window.setTimeout(() => {
-        setPhase("fading");
-        window.setTimeout(() => {
-          setPhase("done");
-          try {
-            sessionStorage.setItem(SESSION_KEY, "1");
-          } catch {
-            /* ignore */
-          }
-        }, FADE_MS);
-      }, remaining);
-    };
-
-    if (document.readyState === "complete") {
-      release();
-    } else {
-      window.addEventListener("load", release, { once: true });
-    }
-    return () => window.removeEventListener("load", release);
-  }, []);
-
-  if (phase === "done") return null;
+  if (!visible) return null;
 
   return (
     <div
       aria-busy="true"
       aria-label={t("loading.label")}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-black transition-opacity duration-300 ${
-        phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
-      }`}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
     >
       <CssPulse />
     </div>

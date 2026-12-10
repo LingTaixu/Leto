@@ -3,6 +3,7 @@
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useCallback, useSyncExternalStore } from "react";
 import { LocaleSwitch } from "@/components/LocaleSwitch";
+import { RebuildDesktop } from "./swarm/RebuildDesktop";
 import { useI18n } from "@/lib/i18n";
 import { APPS } from "./registry";
 import { useWindowManager } from "./WindowManager";
@@ -66,6 +67,7 @@ export function Taskbar() {
 
       {/* 右侧：语言 / 钱包 / 时钟 */}
       <div className="flex shrink-0 items-center gap-2">
+        <RebuildDesktop />
         <LocaleSwitch />
         <ConnectButton showBalance={false} accountStatus="address" chainStatus="none" />
         <Clock />
