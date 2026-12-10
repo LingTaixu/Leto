@@ -3,6 +3,17 @@
     "iconGrid": "App icons",
     "taskbar": "Taskbar",
     "clock": "Clock",
+    "rebuild": {
+      "launch": "Rebuild desktop",
+      "scanning": "Scanning desktop…",
+      "layers": "Layers",
+      "complete": "Desktop rebuilt",
+      "failed": "Couldn't draw this desktop.",
+      "speed": "Build speed",
+      "sound": "Sound",
+      "replay": "Replay",
+      "exit": "Back to desktop"
+    },
     "apps": {
       "kline": "Kline Charts",
       "notary": "Data Notary",

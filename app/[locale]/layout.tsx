@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { BootSplash } from "@/components/boot/BootSplash";
 import { I18nProvider } from "@/lib/i18n";
 import {
   SUPPORTED_LOCALES,
@@ -24,7 +23,6 @@ export default async function LocaleLayout({
 
   return (
     <I18nProvider locale={locale as Locale}>
-      <BootSplash />
       {children}
     </I18nProvider>
   );
